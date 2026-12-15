@@ -12,6 +12,8 @@ let activeCategory = $('[aria-pressed="true"]', filters).dataset.category;
 let returnFocus;
 
 function photographyOrder({ title, description }) {
+  if (/^Karen Zabala$/i.test(title.trim())) return -2;
+  if (/^Karla Zabala$/i.test(title.trim())) return -1;
   const carnival = /\b(carnaval de oruro|convite|diablada|morenada|caporales|tobas|tinkus|suri sicuris|kullawada|llamerada|wititis|waca waca)\b/i;
   if (carnival.test(title) || carnival.test(description)) return 0;
   if (/\bparejas?\b/i.test(title)) return 2;
@@ -32,21 +34,6 @@ function renderPortfolio() {
 }
 
 function projectMedia(project, item, position) {
-  if (item?.kind === "tiktok") {
-    const wrapper = document.createElement("div");
-    wrapper.className = "folio-tiktok";
-    const player = document.createElement("iframe");
-    player.title = `TikTok de ${project.title}`;
-    player.allow = "fullscreen";
-    player.src = `https://www.tiktok.com/player/v1/${project.tiktok_url.split("/").pop()}?rel=0`;
-    const link = document.createElement("a");
-    link.href = project.tiktok_url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Ver en TikTok ↗";
-    wrapper.append(player, link);
-    return wrapper;
-  }
   const image = document.createElement("img");
   image.src = item.src;
   image.alt = `Foto ${position + 1} de ${project.title}`;
@@ -59,7 +46,7 @@ function projectMedia(project, item, position) {
 
 function renderProjectMedia(container, project) {
   $$("video", container).forEach((video) => video.pause());
-  const items = project.tiktok_url ? [{ kind: "tiktok" }, ...project.items] : project.items || [];
+  const items = project.items;
   container.classList.toggle("folio-viewer-gallery", items.length > 1);
   if (items.length < 2) {
     container.replaceChildren(projectMedia(project, items[0], 0));
@@ -102,9 +89,10 @@ function openViewer(projects, index, button) {
 }
 
 function showWork(button) {
-  const index = visibleProjects.findIndex((project) => project.id === button.dataset.work);
+  const projects = visibleProjects.filter((project) => !project.tiktok_url || project.privatePreview);
+  const index = projects.findIndex((project) => project.id === button.dataset.work);
   if (index === -1) return;
-  openViewer(visibleProjects, index, button);
+  openViewer(projects, index, button);
 }
 
 function stepProject(direction) {
@@ -125,7 +113,7 @@ projectDialog.addEventListener("keydown", (event) => {
 });
 
 grid.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-work]");
+  const button = event.target.closest("button[data-work]");
   if (button) showWork(button);
 });
 filters.addEventListener("click", (event) => {
@@ -136,7 +124,6 @@ filters.addEventListener("click", (event) => {
 });
 $("[data-close]", projectDialog).addEventListener("click", () => projectDialog.close());
 projectDialog.addEventListener("close", () => {
-  $(".folio-tiktok iframe", projectDialog)?.remove();
   $$("video", projectDialog).forEach((video) => video.pause());
   if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
 });
