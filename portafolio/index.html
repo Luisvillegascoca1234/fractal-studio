@@ -20,10 +20,10 @@
     <link rel="stylesheet" href="/fractal-studio/styles.css" />
     <link rel="stylesheet" href="/fractal-studio/glass-nav.css?v=mobile-nav" />
     <link rel="stylesheet" href="/fractal-studio/site.css?v=mobile-nav" />
-    <link rel="stylesheet" href="/fractal-studio/folio.css" />
+    <link rel="stylesheet" href="/fractal-studio/folio.css?v=8cab831f7bd3d10f2388" />
     <script src="/fractal-studio/icons.js" defer></script>
     <script src="/fractal-studio/site-nav.js" defer></script>
-    <script src="/fractal-studio/folio.js" defer></script>
+    <script src="/fractal-studio/folio.js?v=dec2080085652101f304" defer></script>
   </head>
   <body class="overflow-x-hidden">
     <a href="#main" class="skip-link">Ir al contenido</a>
@@ -63,76 +63,335 @@
           <div class="folio-main">
             <div class="folio-bar">
               <div class="portfolio-filters glass-surface" role="group" aria-label="Filtrar portafolio">
-                <button type="button" data-category="all" aria-pressed="true">Todo</button>
-                <button type="button" data-category="fotografia" aria-pressed="false">Fotografía</button>
+                <button type="button" data-category="fotografia" aria-pressed="true">Fotografía</button>
                 <button type="button" data-category="social" aria-pressed="false">Social media</button>
                 <button type="button" data-category="video" aria-pressed="false">Video</button>
                 <button type="button" data-category="drones" aria-pressed="false">Drones</button>
+                <button type="button" data-category="all" aria-pressed="false">Todo</button>
               </div>
-              <p id="portfolio-note" class="portfolio-note" role="status">Referencias visuales</p>
             </div>
+            <script id="published-works" type="application/json">[{"id":"0eb63f15-7784-40ca-9573-91ba605e53a9","title":"Karla Zabala","category":"fotografia","category_name":"Fotografía","description":"","cover":"/fractal-studio/assets/portfolio/9efb751170b37cc76f3e.webp","cover_width":1366,"cover_height":2048,"tiktok_url":null,"items":[{"kind":"image","src":"/fractal-studio/assets/portfolio/4e64fbe90baa0e4a7828.jpg","width":1366,"height":2048},{"kind":"image","src":"/fractal-studio/assets/portfolio/a29a190a40d46e4bd0f4.jpg","width":1366,"height":2048},{"kind":"image","src":"/fractal-studio/assets/portfolio/30492399f6321c6eb53a.jpg","width":1366,"height":2048}]},{"id":"f250e4b7-bfdb-49b1-b652-293ab9f7e3d1","title":"Karen Zabala","category":"fotografia","category_name":"Fotografía","description":"","cover":"/fractal-studio/assets/portfolio/895567b6110b1f0bb4a5.webp","cover_width":1600,"cover_height":2400,"tiktok_url":null,"items":[{"kind":"image","src":"/fractal-studio/assets/portfolio/45681ec1526a5ee482f7.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/371d71bc37a6c6efb210.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/9a2084f93131624a6216.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/d332e2e94cd66eb5032c.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/62c53e21f3cc00391a06.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/092ea124d43a51a62954.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/102c82f00a8a74c13ed2.jpg","width":2400,"height":1600},{"kind":"image","src":"/fractal-studio/assets/portfolio/2485c1683256ada40d6a.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/ebd4b88e651c3d3d5c1a.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/bc579426ece28da00678.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/f014b2cc4fd3bbfd91fa.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/03c7cb7bad901ac46626.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/5da60044e65133a2ba29.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/56b7ba1c5cf2aba74954.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/67716d0eed31663c05c8.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/343c7b8d42a4199a8b6b.jpg","width":2400,"height":1600},{"kind":"image","src":"/fractal-studio/assets/portfolio/f82309de11ed06306382.jpg","width":1600,"height":2400}]},{"id":"2c752ad0-f816-44f6-b794-156a9132b5d6","title":"Fraternidad Artística y Cultural «La Diablada»","category":"fotografia","category_name":"Fotografía","description":"","cover":"/fractal-studio/assets/portfolio/10c6c90059aa44b5bf4a.webp","cover_width":1600,"cover_height":2400,"tiktok_url":null,"items":[{"kind":"image","src":"/fractal-studio/assets/portfolio/96951bcf8ae49118fe85.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/a23dc6c8282f77639973.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/f2fd5071510108eff4a7.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/11b5f9df62ca8e7dc3ed.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/c8d35c46ef0fc2bef8a4.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/cb77f89585af8fd8dd15.jpg","width":2400,"height":1600},{"kind":"image","src":"/fractal-studio/assets/portfolio/8c183d8a9b17ae3fd019.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/bd04f66495dd85567e53.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/7734dec8dc46bc059943.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/0893da9e94d8b4d1dfa7.jpg","width":2400,"height":1600},{"kind":"image","src":"/fractal-studio/assets/portfolio/35267bb1ecb1198c791d.jpg","width":2185,"height":1457},{"kind":"image","src":"/fractal-studio/assets/portfolio/651abc49330f7d4902ee.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/a12c63841cdc7d2a45d9.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/89229e60f1350b6c465b.webp","width":1194,"height":2048}]},{"id":"73afc365-5fbb-4a69-9678-8f46ba9736ff","title":"Fotografía en exteriores","category":"fotografia","category_name":"Fotografía","description":"","cover":"/fractal-studio/assets/portfolio/c1be2a9730c055ddb095.webp","cover_width":2048,"cover_height":1365,"tiktok_url":null,"items":[{"kind":"image","src":"/fractal-studio/assets/portfolio/f19eb7a9b1be486fc97d.webp","width":2048,"height":1365},{"kind":"image","src":"/fractal-studio/assets/portfolio/876b8dd0d86baf910360.webp","width":1365,"height":2048}]},{"id":"bc5e0ed0-1c28-4d5d-80b9-39e347cd389a","title":"Fotografía de parejas · Gonzalo y Daniela","category":"fotografia","category_name":"Fotografía","description":"","cover":"/fractal-studio/assets/portfolio/f90c1325b22c33497dd9.webp","cover_width":1382,"cover_height":2048,"tiktok_url":null,"items":[{"kind":"image","src":"/fractal-studio/assets/portfolio/6059fa6ec100be9617ac.webp","width":1382,"height":2048},{"kind":"image","src":"/fractal-studio/assets/portfolio/06f84ebf1ee6627c8fce.webp","width":1652,"height":2048}]},{"id":"a256c95d-6ac2-4754-9737-50ed824540be","title":"Fotografía de mascotas","category":"fotografia","category_name":"Fotografía","description":"","cover":"/fractal-studio/assets/portfolio/cc43b40f707edb9858a6.webp","cover_width":1456,"cover_height":2048,"tiktok_url":null,"items":[{"kind":"image","src":"/fractal-studio/assets/portfolio/797596c09e9eb12ee251.webp","width":1456,"height":2048},{"kind":"image","src":"/fractal-studio/assets/portfolio/8fe8bec4a2ab693ba0f7.webp","width":1708,"height":2048}]},{"id":"05846322-368b-4be1-b07a-5e607bf96a66","title":"Yango Rocket","category":"video","category_name":"Video","description":"Yango Rocket presenta los requisitos para empezar a trabajar con Rocket Taxi.","cover":"/fractal-studio/assets/portfolio/bae1a1ad806afb99f20e.webp","cover_width":576,"cover_height":1024,"tiktok_url":"https://www.tiktok.com/@yango.rocket/video/7626119198007184648","items":[]},{"id":"f9bc6b34-0932-42db-b6db-75c819bf26b1","title":"Visa Sarajevo · José Madero en Bolivia","category":"video","category_name":"Video","description":"Hit N Music Bolivia explica la Visa Sarajevo para el concierto de José Madero en Bolivia.","cover":"/fractal-studio/assets/portfolio/87d7063bfc7edd634acd.webp","cover_width":576,"cover_height":1024,"tiktok_url":"https://www.tiktok.com/@hitnmusicbol/video/7429138415997783302","items":[]},{"id":"d23691f4-4e2f-4997-975e-a01d556d98c4","title":"Morenada Central Cocani","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/124452e2cc7c223313c0.jpg","cover_width":759,"cover_height":1350,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7718617804269800711","items":[]},{"id":"1d1dad4d-79c8-42f9-a24d-5c2ef690321d","title":"Pendeks Band","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/ab1bd9b1c14ed8e95d62.webp","cover_width":900,"cover_height":1201,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7717891169870564616","items":[]},{"id":"af7b1ce1-8ac7-4b42-a808-374488b91f29","title":"Morenada Central","category":"fotografia","category_name":"Fotografía","description":"1er Convite","cover":"/fractal-studio/assets/portfolio/b62c8f761c776adf0489.webp","cover_width":1600,"cover_height":2400,"tiktok_url":null,"items":[{"kind":"image","src":"/fractal-studio/assets/portfolio/04764243a9f58f0cf029.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/730939ccba7560501b6b.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/424b8272394ff511432f.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/9ddaf75c083fa93d6689.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/ef72995f28e3a69be31d.jpg","width":1600,"height":2400},{"kind":"image","src":"/fractal-studio/assets/portfolio/9f67d1b35472549864b7.webp","width":1436,"height":2048},{"kind":"image","src":"/fractal-studio/assets/portfolio/b4a6d5b5fa678e0e7d8c.webp","width":1110,"height":2048}]},{"id":"cebf6c10-b1df-4930-8ce7-c5d5015f8eec","title":"Morenito de la Central desde la cuna","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/039cefaa662f525da3e8.jpg","cover_width":607,"cover_height":810,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7707468762919816466","items":[]},{"id":"a2bdb6ea-122b-45b4-b57e-d66b2831d04b","title":"Caporales ELFEC","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/6d478a709c88dc302988.jpg","cover_width":486,"cover_height":648,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7652946472941456647","items":[]},{"id":"7e2adf4f-1ba4-4aed-9473-e9df39a4a8e1","title":"Ñusta UNITEPC","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/be109160f77dcebe3964.jpg","cover_width":486,"cover_height":648,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7652941384428555528","items":[]},{"id":"28c14b18-47ba-4adf-92b1-931465276e8f","title":"Morenada · @camilalatina17","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/7719473695ffe899ec1a.jpg","cover_width":486,"cover_height":648,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7647755732904955156","items":[]},{"id":"607c82a8-62c7-4ab1-8087-cf3adb4b4128","title":"Tobas · Primera Promesa","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/409c18a967fafa49c61c.jpg","cover_width":486,"cover_height":648,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7647749892882042132","items":[]},{"id":"abe8b3b5-25f9-4178-90ca-24a45cf3fbac","title":"La alegría del Primer Convite de Oruro","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/3d47bbdeed5ebd9d3fb4.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7573817791581670712","items":[]},{"id":"0357a318-0904-455d-9484-0c9e9563de56","title":"Tobas · Urkupiña 2025","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/6b8a1ffd3c4709e6abac.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7537893090955119877","items":[]},{"id":"8690e758-92e1-4fba-bb1d-cd14822ebf8a","title":"Urkupiña 2025 · Agenda abierta","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/91390cabcc325330abe0.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7534068875961306424","items":[]},{"id":"86b2b39d-dc61-453f-b12a-4ce916553a64","title":"Morenada Central · Cholitas Jacha Uru","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/d213da3ae8d2588652c1.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7527132773786717445","items":[]},{"id":"f8f24e16-4973-4177-b449-cca840c40184","title":"Morenada Central · Figuras Candela","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/76583fea68183383ac83.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7524552495004208389","items":[]},{"id":"2b707b66-a02d-417a-8b97-c73da2637856","title":"Tobas Central de Oruro · 114 años","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/8a8e6172a03f6cbffc7a.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7523072721698164024","items":[]},{"id":"9f94b8e0-0067-49e4-a2d0-8ac51ee632e6","title":"Morenada Central · Jacha Uru 2025","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/161f07c7301714499622.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7521897477172251909","items":[]},{"id":"5c467762-9e44-43f5-8e8c-846ce15ab592","title":"Tinkus Sayari · Primera Promesa II","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/e477f51d7286a82f4234.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7519270638419315974","items":[]},{"id":"fb2d2ac6-963d-4240-8e39-1310e4045caf","title":"Tinkus Sayari · Primera Promesa I","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/b1083ecca71ed7c1b39e.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7518618497090407686","items":[]},{"id":"8b850cea-9e54-4a16-b464-ccfc2974a6b0","title":"Caporales · Urkupiña 2025","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/87ab2db564fd22ee7e74.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7518185480895204664","items":[]},{"id":"a013a72c-7d29-4703-a0ce-42ffc926bff6","title":"Morenada · Urkupiña 2025","category":"video","category_name":"Video","description":"","cover":"/fractal-studio/assets/portfolio/42e87b22aa5fb2056f56.webp","cover_width":900,"cover_height":1200,"tiktok_url":"https://www.tiktok.com/@fractal.bo/video/7518045664232705286","items":[]}]</script>
             <div id="portfolio-grid" class="folio-grid">
-              <article class="folio-card" data-reference-category="fotografia" data-generated>
-                <button class="folio-card-button" type="button" data-reference
-                  data-description="Estudio de retrato editorial con una paleta carmesí, luz lateral y texturas definidas."
-                  aria-labelledby="reference-crimson">
+              <article class="folio-card" data-cover-layout="portrait">
+                <button type="button" class="folio-card-button" data-work="2c752ad0-f816-44f6-b794-156a9132b5d6" aria-labelledby="work-2c752ad0-f816-44f6-b794-156a9132b5d6">
                   <span class="folio-image">
-                    <img src="/fractal-studio/assets/folio-crimson.webp" width="1122" height="1402" alt="Retrato de una mujer con chaqueta roja sobre fondo carmesí" fetchpriority="high" />
+                    <img src="/fractal-studio/assets/portfolio/10c6c90059aa44b5bf4a.webp" alt="" loading="eager" decoding="async">
+
                   </span>
                   <span class="folio-caption">
-                    <span id="reference-crimson" class="folio-name">Carmesí</span>
+                    <span id="work-2c752ad0-f816-44f6-b794-156a9132b5d6" class="folio-name">Fraternidad Artística y Cultural «La Diablada»</span>
                     <span class="folio-kind">Fotografía</span>
                   </span>
                 </button>
               </article>
-              <article class="folio-card" data-reference-category="social" data-generated>
-                <button class="folio-card-button" type="button" data-reference
-                  data-description="Estudio de fotografía de producto que utiliza el hielo, la condensación y un fondo saturado para resaltar la bebida."
-                  aria-labelledby="reference-citrus">
+              <article class="folio-card" data-cover-layout="portrait">
+                <button type="button" class="folio-card-button" data-work="af7b1ce1-8ac7-4b42-a808-374488b91f29" aria-labelledby="work-af7b1ce1-8ac7-4b42-a808-374488b91f29">
                   <span class="folio-image">
-                    <img src="/fractal-studio/assets/folio-citrus.webp" width="1440" height="960" alt="Vaso con bebida, hielo y una rodaja de naranja" decoding="async" />
+                    <img src="/fractal-studio/assets/portfolio/b62c8f761c776adf0489.webp" alt="" loading="eager" decoding="async">
+
                   </span>
                   <span class="folio-caption">
-                    <span id="reference-citrus" class="folio-name">Cítrico</span>
-                    <span class="folio-kind">Social media</span>
-                  </span>
-                </button>
-              </article>
-              <article class="folio-card" data-reference-category="fotografia">
-                <button class="folio-card-button" type="button" data-reference
-                  data-description="Referencia de luz natural, geometría y materiales para fotografía de interiores."
-                  aria-labelledby="reference-space">
-                  <span class="folio-image">
-                    <img src="/fractal-studio/assets/halcyon.jpg" alt="Interior contemporáneo con grandes ventanales" loading="lazy" decoding="async" />
-                  </span>
-                  <span class="folio-caption">
-                    <span id="reference-space" class="folio-name">Luz interior</span>
+                    <span id="work-af7b1ce1-8ac7-4b42-a808-374488b91f29" class="folio-name">Morenada Central</span>
                     <span class="folio-kind">Fotografía</span>
                   </span>
                 </button>
               </article>
-              <article class="folio-card" data-reference-category="social">
-                <button class="folio-card-button" type="button" data-reference
-                  data-description="Referencia para una pieza de producto con un fondo limpio y atención a la forma."
-                  aria-labelledby="reference-object">
+              <article class="folio-card" data-cover-layout="portrait">
+                <button type="button" class="folio-card-button" data-work="0eb63f15-7784-40ca-9573-91ba605e53a9" aria-labelledby="work-0eb63f15-7784-40ca-9573-91ba605e53a9">
                   <span class="folio-image">
-                    <img src="/fractal-studio/assets/peachnest.jpg" alt="Dos relojes sobre una superficie blanca" loading="lazy" decoding="async" />
+                    <img src="/fractal-studio/assets/portfolio/9efb751170b37cc76f3e.webp" alt="" loading="lazy" decoding="async">
+
                   </span>
                   <span class="folio-caption">
-                    <span id="reference-object" class="folio-name">Forma y detalle</span>
-                    <span class="folio-kind">Social media</span>
+                    <span id="work-0eb63f15-7784-40ca-9573-91ba605e53a9" class="folio-name">Karla Zabala</span>
+                    <span class="folio-kind">Fotografía</span>
                   </span>
                 </button>
               </article>
-              <article class="folio-card" data-reference-category="video">
-                <button class="folio-card-button" type="button" data-reference
-                  data-description="Referencia de encuadre y atmósfera para una producción audiovisual de automoción."
-                  aria-labelledby="reference-motion">
+              <article class="folio-card" data-cover-layout="portrait">
+                <button type="button" class="folio-card-button" data-work="f250e4b7-bfdb-49b1-b652-293ab9f7e3d1" aria-labelledby="work-f250e4b7-bfdb-49b1-b652-293ab9f7e3d1">
                   <span class="folio-image">
-                    <img src="/fractal-studio/assets/zenith.jpg" alt="Automóvil deportivo oscuro en un entorno arbolado" loading="lazy" decoding="async" />
+                    <img src="/fractal-studio/assets/portfolio/895567b6110b1f0bb4a5.webp" alt="" loading="lazy" decoding="async">
+
                   </span>
                   <span class="folio-caption">
-                    <span id="reference-motion" class="folio-name">En movimiento</span>
+                    <span id="work-f250e4b7-bfdb-49b1-b652-293ab9f7e3d1" class="folio-name">Karen Zabala</span>
+                    <span class="folio-kind">Fotografía</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait">
+                <button type="button" class="folio-card-button" data-work="bc5e0ed0-1c28-4d5d-80b9-39e347cd389a" aria-labelledby="work-bc5e0ed0-1c28-4d5d-80b9-39e347cd389a">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/f90c1325b22c33497dd9.webp" alt="" loading="lazy" decoding="async">
+
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-bc5e0ed0-1c28-4d5d-80b9-39e347cd389a" class="folio-name">Fotografía de parejas · Gonzalo y Daniela</span>
+                    <span class="folio-kind">Fotografía</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait">
+                <button type="button" class="folio-card-button" data-work="a256c95d-6ac2-4754-9737-50ed824540be" aria-labelledby="work-a256c95d-6ac2-4754-9737-50ed824540be">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/cc43b40f707edb9858a6.webp" alt="" loading="lazy" decoding="async">
+
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-a256c95d-6ac2-4754-9737-50ed824540be" class="folio-name">Fotografía de mascotas</span>
+                    <span class="folio-kind">Fotografía</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="landscape">
+                <button type="button" class="folio-card-button" data-work="73afc365-5fbb-4a69-9678-8f46ba9736ff" aria-labelledby="work-73afc365-5fbb-4a69-9678-8f46ba9736ff">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/c1be2a9730c055ddb095.webp" alt="" loading="lazy" decoding="async">
+
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-73afc365-5fbb-4a69-9678-8f46ba9736ff" class="folio-name">Fotografía en exteriores</span>
+                    <span class="folio-kind">Fotografía</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="05846322-368b-4be1-b07a-5e607bf96a66" aria-labelledby="work-05846322-368b-4be1-b07a-5e607bf96a66">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/bae1a1ad806afb99f20e.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-05846322-368b-4be1-b07a-5e607bf96a66" class="folio-name">Yango Rocket</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="f9bc6b34-0932-42db-b6db-75c819bf26b1" aria-labelledby="work-f9bc6b34-0932-42db-b6db-75c819bf26b1">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/87d7063bfc7edd634acd.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-f9bc6b34-0932-42db-b6db-75c819bf26b1" class="folio-name">Visa Sarajevo · José Madero en Bolivia</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="d23691f4-4e2f-4997-975e-a01d556d98c4" aria-labelledby="work-d23691f4-4e2f-4997-975e-a01d556d98c4">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/124452e2cc7c223313c0.jpg" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-d23691f4-4e2f-4997-975e-a01d556d98c4" class="folio-name">Morenada Central Cocani</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="1d1dad4d-79c8-42f9-a24d-5c2ef690321d" aria-labelledby="work-1d1dad4d-79c8-42f9-a24d-5c2ef690321d">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/ab1bd9b1c14ed8e95d62.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-1d1dad4d-79c8-42f9-a24d-5c2ef690321d" class="folio-name">Pendeks Band</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="cebf6c10-b1df-4930-8ce7-c5d5015f8eec" aria-labelledby="work-cebf6c10-b1df-4930-8ce7-c5d5015f8eec">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/039cefaa662f525da3e8.jpg" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-cebf6c10-b1df-4930-8ce7-c5d5015f8eec" class="folio-name">Morenito de la Central desde la cuna</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="a2bdb6ea-122b-45b4-b57e-d66b2831d04b" aria-labelledby="work-a2bdb6ea-122b-45b4-b57e-d66b2831d04b">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/6d478a709c88dc302988.jpg" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-a2bdb6ea-122b-45b4-b57e-d66b2831d04b" class="folio-name">Caporales ELFEC</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="7e2adf4f-1ba4-4aed-9473-e9df39a4a8e1" aria-labelledby="work-7e2adf4f-1ba4-4aed-9473-e9df39a4a8e1">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/be109160f77dcebe3964.jpg" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-7e2adf4f-1ba4-4aed-9473-e9df39a4a8e1" class="folio-name">Ñusta UNITEPC</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="28c14b18-47ba-4adf-92b1-931465276e8f" aria-labelledby="work-28c14b18-47ba-4adf-92b1-931465276e8f">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/7719473695ffe899ec1a.jpg" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-28c14b18-47ba-4adf-92b1-931465276e8f" class="folio-name">Morenada · @camilalatina17</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="607c82a8-62c7-4ab1-8087-cf3adb4b4128" aria-labelledby="work-607c82a8-62c7-4ab1-8087-cf3adb4b4128">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/409c18a967fafa49c61c.jpg" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-607c82a8-62c7-4ab1-8087-cf3adb4b4128" class="folio-name">Tobas · Primera Promesa</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="abe8b3b5-25f9-4178-90ca-24a45cf3fbac" aria-labelledby="work-abe8b3b5-25f9-4178-90ca-24a45cf3fbac">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/3d47bbdeed5ebd9d3fb4.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-abe8b3b5-25f9-4178-90ca-24a45cf3fbac" class="folio-name">La alegría del Primer Convite de Oruro</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="0357a318-0904-455d-9484-0c9e9563de56" aria-labelledby="work-0357a318-0904-455d-9484-0c9e9563de56">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/6b8a1ffd3c4709e6abac.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-0357a318-0904-455d-9484-0c9e9563de56" class="folio-name">Tobas · Urkupiña 2025</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="8690e758-92e1-4fba-bb1d-cd14822ebf8a" aria-labelledby="work-8690e758-92e1-4fba-bb1d-cd14822ebf8a">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/91390cabcc325330abe0.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-8690e758-92e1-4fba-bb1d-cd14822ebf8a" class="folio-name">Urkupiña 2025 · Agenda abierta</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="86b2b39d-dc61-453f-b12a-4ce916553a64" aria-labelledby="work-86b2b39d-dc61-453f-b12a-4ce916553a64">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/d213da3ae8d2588652c1.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-86b2b39d-dc61-453f-b12a-4ce916553a64" class="folio-name">Morenada Central · Cholitas Jacha Uru</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="f8f24e16-4973-4177-b449-cca840c40184" aria-labelledby="work-f8f24e16-4973-4177-b449-cca840c40184">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/76583fea68183383ac83.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-f8f24e16-4973-4177-b449-cca840c40184" class="folio-name">Morenada Central · Figuras Candela</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="2b707b66-a02d-417a-8b97-c73da2637856" aria-labelledby="work-2b707b66-a02d-417a-8b97-c73da2637856">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/8a8e6172a03f6cbffc7a.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-2b707b66-a02d-417a-8b97-c73da2637856" class="folio-name">Tobas Central de Oruro · 114 años</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="9f94b8e0-0067-49e4-a2d0-8ac51ee632e6" aria-labelledby="work-9f94b8e0-0067-49e4-a2d0-8ac51ee632e6">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/161f07c7301714499622.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-9f94b8e0-0067-49e4-a2d0-8ac51ee632e6" class="folio-name">Morenada Central · Jacha Uru 2025</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="5c467762-9e44-43f5-8e8c-846ce15ab592" aria-labelledby="work-5c467762-9e44-43f5-8e8c-846ce15ab592">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/e477f51d7286a82f4234.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-5c467762-9e44-43f5-8e8c-846ce15ab592" class="folio-name">Tinkus Sayari · Primera Promesa II</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="fb2d2ac6-963d-4240-8e39-1310e4045caf" aria-labelledby="work-fb2d2ac6-963d-4240-8e39-1310e4045caf">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/b1083ecca71ed7c1b39e.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-fb2d2ac6-963d-4240-8e39-1310e4045caf" class="folio-name">Tinkus Sayari · Primera Promesa I</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="8b850cea-9e54-4a16-b464-ccfc2974a6b0" aria-labelledby="work-8b850cea-9e54-4a16-b464-ccfc2974a6b0">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/87ab2db564fd22ee7e74.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-8b850cea-9e54-4a16-b464-ccfc2974a6b0" class="folio-name">Caporales · Urkupiña 2025</span>
+                    <span class="folio-kind">Video</span>
+                  </span>
+                </button>
+              </article>
+              <article class="folio-card" data-cover-layout="portrait" hidden>
+                <button type="button" class="folio-card-button" data-work="a013a72c-7d29-4703-a0ce-42ffc926bff6" aria-labelledby="work-a013a72c-7d29-4703-a0ce-42ffc926bff6">
+                  <span class="folio-image">
+                    <img src="/fractal-studio/assets/portfolio/42e87b22aa5fb2056f56.webp" alt="" loading="lazy" decoding="async">
+                    <span class="portfolio-play" aria-hidden="true">▶</span>
+                  </span>
+                  <span class="folio-caption">
+                    <span id="work-a013a72c-7d29-4703-a0ce-42ffc926bff6" class="folio-name">Morenada · Urkupiña 2025</span>
                     <span class="folio-kind">Video</span>
                   </span>
                 </button>
