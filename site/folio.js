@@ -43,6 +43,8 @@ function categoryName(project) {
 }
 
 function photographyOrder({ title, description }) {
+  if (/^Karen Zabala$/i.test(title.trim())) return -2;
+  if (/^Karla Zabala$/i.test(title.trim())) return -1;
   const carnival = /\b(carnaval de oruro|convite|diablada|morenada|caporales|tobas|tinkus|suri sicuris|kullawada|llamerada|wititis|waca waca)\b/i;
   if (carnival.test(title) || carnival.test(description)) return 0;
   if (/\bparejas?\b/i.test(title)) return 2;
@@ -68,6 +70,10 @@ function itemUrl(work, item, privatePreview = false) {
 
 function workCard(work, index) {
   const id = esc(work.id);
+  const tag = work.tiktok_url && !work.privatePreview ? "a" : "button";
+  const action = tag === "a"
+    ? `href="${esc(work.tiktok_url)}" target="_blank" rel="noopener noreferrer"`
+    : 'type="button"';
   const clip = work.has_cover === false && work.items?.find((item) => item.kind === "video");
   const layout = clip
     ? coverLayout(clip.width, clip.height)
@@ -76,7 +82,7 @@ function workCard(work, index) {
     ? `<video class="folio-card-video" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1" data-src="${esc(itemUrl(work, clip, work.privatePreview))}#t=0.1"></video>`
     : `<img src="${esc(workUrl(work, work.privatePreview))}/cover" alt="" loading="${index < 2 ? "eager" : "lazy"}" decoding="async">`;
   return `<article class="folio-card"${layout ? ` data-cover-layout="${layout}"` : ""}>
-    <button class="folio-card-button" type="button" data-work="${id}" aria-labelledby="work-${id}">
+    <${tag} class="folio-card-button" ${action} data-work="${id}" aria-labelledby="work-${id}">
       <span class="folio-image">
         ${cover}
         ${work.has_video ? '<span class="portfolio-play" aria-hidden="true">▶</span>' : ""}
@@ -85,7 +91,7 @@ function workCard(work, index) {
         <span id="work-${id}" class="folio-name">${esc(work.title)}</span>
         <span class="folio-kind">${esc(categoryName(work))}</span>
       </span>
-    </button>
+    </${tag}>
   </article>`;
 }
 
@@ -273,9 +279,10 @@ function openViewer(projects, index, button) {
 }
 
 function showWork(button) {
-  const index = visibleProjects.findIndex((project) => project.id === button.dataset.work);
+  const projects = visibleProjects.filter((project) => !project.tiktok_url || project.privatePreview);
+  const index = projects.findIndex((project) => project.id === button.dataset.work);
   if (index === -1) return;
-  openViewer(visibleProjects, index, button);
+  openViewer(projects, index, button);
 }
 
 async function loadPreview() {
@@ -323,7 +330,7 @@ projectDialog.addEventListener("keydown", (event) => {
 });
 
 grid.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-work]");
+  const button = event.target.closest("button[data-work]");
   if (button) showWork(button);
 });
 filters.addEventListener("click", (event) => {
