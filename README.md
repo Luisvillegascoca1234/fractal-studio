@@ -20,13 +20,17 @@ La página principal conserva la portada y el menú flotante de vidrio de Fracta
 Para publicar trabajos, entra como administrador y abre **Portafolio**:
 
 1. Pulsa **Nueva categoría** si quieres crear un filtro propio. La categoría aparece en la web cuando publicas un trabajo que la usa.
-2. En **Nuevo trabajo**, indica el nombre que aparecerá sobre la portada y elige la categoría. Agrega hasta 10 archivos por subida. Puedes combinar fotos JPG de hasta 35 MB y videos MP4 de hasta 300 MB. Video y Drones requieren al menos un MP4 para publicar.
+2. En **Nuevo trabajo**, indica el nombre que aparecerá sobre la portada y elige la categoría. Agrega hasta 10 archivos por subida. Puedes combinar fotos JPG de hasta 35 MB y videos MP4 de hasta 300 MB. En **Video** puedes publicar un MP4 o un enlace completo de TikTok con portada personalizada. **Drones** requiere un MP4.
 3. Elige una portada JPG si quieres personalizarla. De forma automática se usa la primera foto o, si el trabajo tiene solo videos, un fotograma del primer video. El sitio adapta el encuadre de la tarjeta y acomoda los archivos del visor según su formato.
 4. Guarda como borrador y abre **Vista previa** para revisar el trabajo con tu sesión de administrador. Pulsa **Publicar** cuando esté listo. **Retirar del sitio** lo oculta sin borrar sus archivos.
 
 El portafolio se gestiona separado de las galerías privadas: una foto de un cliente no se publica automáticamente. Los borradores tampoco tienen una ruta de archivo pública. Mientras no haya trabajos publicados se muestran referencias visuales, entre ellas dos muestras generadas con IA. No son trabajos reales del estudio.
 
 Los archivos del portafolio se guardan en `data/portfolio/`, y solo se sirven a visitantes cuando el trabajo está publicado. Las vistas de administración requieren sesión de administrador.
+
+### Videos de @fractal.bo
+
+Para incorporar los 18 videos públicos de [@fractal.bo](https://www.tiktok.com/@fractal.bo) del 15 de diciembre de 2026 o anteriores en otra instalación, inicia el portal una vez y ejecuta `node --env-file-if-exists=.env scripts/import-fractal-tiktok.mjs`. El comando publica los enlaces que faltan en **Video** y copia sus portadas desde `scripts/fractal-bo/`. Respeta los enlaces existentes, incluidos los borradores y trabajos retirados. Las nuevas publicaciones de TikTok se agregan desde el panel de administración.
 
 ## Flujo del administrador
 

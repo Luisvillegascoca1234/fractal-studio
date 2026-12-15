@@ -339,6 +339,26 @@
   object-fit: contain;
 }
 
+.folio-tiktok {
+  display: grid;
+  width: min(100%, 38dvh);
+  text-align: center;
+}
+
+.folio-tiktok iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border: 0;
+}
+
+.folio-tiktok a {
+  padding: 0.85rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .folio-viewer-gallery {
   grid-template-columns: minmax(0, 1fr);
   place-items: start stretch;

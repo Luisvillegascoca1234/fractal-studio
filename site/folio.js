@@ -32,14 +32,23 @@ for (const project of references) {
 }
 let works = [];
 let previewWork;
-let visibleProjects = references;
+let visibleProjects = [];
 let viewerProjects = [];
 let viewerIndex = 0;
-let activeCategory = "all";
+let activeCategory = $('[aria-pressed="true"]', filters).dataset.category;
 let returnFocus;
 
 function categoryName(project) {
   return project.category_name || categories[project.category] || project.category;
+}
+
+function photographyOrder({ title, description }) {
+  const carnival = /\b(carnaval de oruro|convite|diablada|morenada|caporales|tobas|tinkus|suri sicuris|kullawada|llamerada|wititis|waca waca)\b/i;
+  if (carnival.test(title) || carnival.test(description)) return 0;
+  if (/\bparejas?\b/i.test(title)) return 2;
+  if (/\bmascotas?\b/i.test(title)) return 3;
+  if (/\bexterior(es)?\b/i.test(title)) return 4;
+  return 1;
 }
 
 function coverLayout(width, height) {
@@ -100,6 +109,7 @@ function renderCovers() {
 }
 
 function renderFilters(savedCategories) {
+  const allButton = $('[data-category="all"]', filters);
   const known = new Set($$("button", filters).map((button) => button.dataset.category));
   const entries = [...savedCategories, ...works.map((work) => ({
     id: work.category,
@@ -111,7 +121,7 @@ function renderFilters(savedCategories) {
     button.type = "button";
     button.dataset.category = id;
     button.textContent = name;
-    filters.append(button);
+    allButton.before(button);
     known.add(id);
   }
   filters.toggleAttribute("data-dynamic", known.size > 5);
@@ -122,6 +132,9 @@ function renderPortfolio() {
   visibleProjects = projects.filter(
     (project) => activeCategory === "all" || project.category === activeCategory,
   );
+  if (activeCategory === "fotografia") {
+    visibleProjects.sort((a, b) => photographyOrder(a) - photographyOrder(b));
+  }
   $$("button", filters).forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory));
   });
@@ -129,7 +142,9 @@ function renderPortfolio() {
     grid.innerHTML = visibleProjects.map(workCard).join("");
     renderCovers();
   } else {
-    grid.replaceChildren(...visibleProjects.map((project) => project.card));
+    for (const project of references) {
+      project.card.hidden = !visibleProjects.includes(project);
+    }
   }
   const empty = visibleProjects.length === 0;
   grid.hidden = empty;
@@ -154,6 +169,21 @@ async function loadPortfolio() {
 }
 
 function projectMedia(project, item, position) {
+  if (item?.kind === "tiktok") {
+    const wrapper = document.createElement("div");
+    wrapper.className = "folio-tiktok";
+    const player = document.createElement("iframe");
+    player.title = `TikTok de ${project.title}`;
+    player.allow = "fullscreen";
+    player.src = `https://www.tiktok.com/player/v1/${project.tiktok_url.split("/").pop()}?rel=0`;
+    const link = document.createElement("a");
+    link.href = project.tiktok_url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Ver en TikTok ↗";
+    wrapper.append(player, link);
+    return wrapper;
+  }
   if (project.card) {
     const image = $("img", project.card).cloneNode();
     image.loading = "eager";
@@ -195,7 +225,7 @@ function projectMedia(project, item, position) {
 
 function renderProjectMedia(container, project) {
   $$("video", container).forEach((video) => video.pause());
-  const items = project.items || [];
+  const items = project.tiktok_url ? [{ kind: "tiktok" }, ...project.items] : project.items || [];
   container.classList.toggle("folio-viewer-gallery", items.length > 1);
   if (items.length < 2) {
     container.replaceChildren(projectMedia(project, items[0], 0));
@@ -304,6 +334,7 @@ filters.addEventListener("click", (event) => {
 });
 $("[data-close]", projectDialog).addEventListener("click", () => projectDialog.close());
 projectDialog.addEventListener("close", () => {
+  $(".folio-tiktok iframe", projectDialog)?.remove();
   $$("video", projectDialog).forEach((video) => video.pause());
   if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
 });
@@ -314,4 +345,5 @@ projectDialog.addEventListener("click", (event) => {
     projectDialog.close();
   }
 });
+renderPortfolio();
 loadPortfolio().then(loadPreview);

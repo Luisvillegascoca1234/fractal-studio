@@ -194,7 +194,7 @@ function portfolioCard(work) {
     cover = `<video src="/api/admin/portfolio/${id}/items/${encodeURIComponent(firstVideo.id)}#t=0.1" preload="metadata" muted playsinline aria-hidden="true"></video>`;
   }
   const photoCount = items.filter((item) => item.kind === "image").length;
-  const videoCount = items.length - photoCount;
+  const videoCount = items.length - photoCount + (work.tiktok_url ? 1 : 0);
   const details = [
     work.category_name,
     photoCount ? `${photoCount} ${photoCount === 1 ? "foto" : "fotos"}` : "",
@@ -266,7 +266,11 @@ function portfolioForm(work = null) {
         </label>
         <label class="field">Categoría
           <select name="category" id="portfolio-category" required><option value="">Elige una categoría</option>${categoryOptions}</select>
-          <span id="portfolio-video-required" class="small"${requiresVideo ? "" : " hidden"}>Esta categoría requiere al menos un MP4 para publicar.</span>
+          <span id="portfolio-video-required" class="small"${requiresVideo && work.category !== "video" ? "" : " hidden"}>Esta categoría requiere al menos un MP4 para publicar.</span>
+        </label>
+        <label class="field" id="portfolio-tiktok"${work?.category === "video" ? "" : " hidden"}>Enlace de TikTok (opcional)
+          <input type="url" name="tiktok_url" value="${esc(work?.tiktok_url)}" placeholder="https://www.tiktok.com/@cuenta/video/…"${work?.category === "video" ? "" : " disabled"}>
+          <small>Para publicar, sube un MP4 o pega el enlace de TikTok y elige una portada.</small>
         </label>
         <label class="field">Descripción
           <textarea name="description" maxlength="1200" placeholder="Cuenta la idea detrás de este trabajo…">${esc(work?.description)}</textarea>
@@ -880,7 +884,10 @@ document.addEventListener("input", (event) => {
 document.addEventListener("change", (event) => {
   if (event.target.id === "photo-files") uploadPhotos([...event.target.files]);
   if (event.target.id === "portfolio-category") {
-    $("#portfolio-video-required").hidden = !event.target.selectedOptions[0]?.dataset.requiresVideo;
+    const video = event.target.value === "video";
+    $("#portfolio-video-required").hidden = video || !event.target.selectedOptions[0]?.dataset.requiresVideo;
+    $("#portfolio-tiktok").hidden = !video;
+    $("#portfolio-tiktok input").disabled = !video;
   }
 });
 document.addEventListener("contextmenu", (event) => {

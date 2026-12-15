@@ -268,6 +268,38 @@ test("flujo completo, persistencia y aislamiento de fotografías", async (t) => 
       );
     },
   );
+  await t.test("Video admite enlaces de TikTok con portada y conserva el enlace al editar", async () => {
+    const endpoint = "/api/admin/portfolio";
+    const link = "https://www.tiktok.com/@estudio/video/123456789";
+    function videoForm(url, cover = false) {
+      const form = new FormData();
+      form.set("category", "video");
+      form.set("title", "Video de prueba");
+      if (url !== undefined) form.set("tiktok_url", url);
+      if (cover) form.set("cover", new Blob([photo], { type: "image/jpeg" }), "foto.jpg");
+      return form;
+    }
+    for (const form of [videoForm(link), videoForm("https://example.com/video/123", true)]) {
+      assert.equal((await request(admin, endpoint, { method: "POST", form })).status, 400);
+    }
+    const draft = await request(admin, endpoint, {
+      method: "POST", form: videoForm(link + "?lang=es", true),
+    });
+    assert.equal(draft.status, 201);
+    const path = endpoint + "/" + draft.data.id;
+    const publish = (published) => request(admin, path + "/publication", {
+      method: "PATCH", body: { published },
+    });
+    assert.equal((await publish(true)).status, 200);
+    assert.equal((await request(admin, path, { method: "PUT", form: videoForm("") })).status, 400);
+    assert.equal((await request(admin, path, { method: "PUT", form: videoForm() })).status, 200);
+    const work = (await request(null, "/api/portfolio")).data.find((w) => w.id === draft.data.id);
+    assert.equal(work.tiktok_url, link);
+    assert.equal(work.has_video, true);
+    assert.equal(work.has_cover, true);
+    assert.deepEqual(work.items, []);
+    assert.equal((await publish(false)).status, 200);
+  });
   await t.test(
     "cuentas asignadas y cambio obligatorio de clave temporal",
     async () => {

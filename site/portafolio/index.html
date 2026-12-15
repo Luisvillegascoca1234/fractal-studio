@@ -58,11 +58,11 @@
           <div class="folio-main">
             <div class="folio-bar">
               <div class="portfolio-filters glass-surface" role="group" aria-label="Filtrar portafolio">
-                <button type="button" data-category="all" aria-pressed="true">Todo</button>
-                <button type="button" data-category="fotografia" aria-pressed="false">Fotografía</button>
+                <button type="button" data-category="fotografia" aria-pressed="true">Fotografía</button>
                 <button type="button" data-category="social" aria-pressed="false">Social media</button>
                 <button type="button" data-category="video" aria-pressed="false">Video</button>
                 <button type="button" data-category="drones" aria-pressed="false">Drones</button>
+                <button type="button" data-category="all" aria-pressed="false">Todo</button>
               </div>
               <p id="portfolio-note" class="portfolio-note" role="status">Referencias visuales</p>
             </div>
@@ -81,7 +81,7 @@
                   </span>
                 </button>
               </article>
-              <article class="folio-card" data-reference-category="social" data-generated>
+              <article class="folio-card" data-reference-category="social" data-generated hidden>
                 <button class="folio-card-button" type="button" data-reference
                   data-description="Estudio de fotografía de producto que utiliza el hielo, la condensación y un fondo saturado para resaltar la bebida."
                   aria-labelledby="reference-citrus">
@@ -107,7 +107,7 @@
                   </span>
                 </button>
               </article>
-              <article class="folio-card" data-reference-category="social">
+              <article class="folio-card" data-reference-category="social" hidden>
                 <button class="folio-card-button" type="button" data-reference
                   data-description="Referencia para una pieza de producto con un fondo limpio y atención a la forma."
                   aria-labelledby="reference-object">
@@ -120,7 +120,7 @@
                   </span>
                 </button>
               </article>
-              <article class="folio-card" data-reference-category="video">
+              <article class="folio-card" data-reference-category="video" hidden>
                 <button class="folio-card-button" type="button" data-reference
                   data-description="Referencia de encuadre y atmósfera para una producción audiovisual de automoción."
                   aria-labelledby="reference-motion">
