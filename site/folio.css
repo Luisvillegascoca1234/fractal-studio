@@ -37,7 +37,7 @@
 
 .folio .portfolio-filters {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   width: min(100%, 34rem);
   margin: 0;
   padding: 0.3rem;
@@ -506,16 +506,8 @@
 
 @media (max-width: 480px) {
   .folio .portfolio-filters {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     border-radius: 1.25rem;
-  }
-
-  .folio .portfolio-filters button {
-    grid-column: span 2;
-  }
-
-  .folio .portfolio-filters button:nth-last-child(-n + 2) {
-    grid-column: span 3;
   }
 }
 

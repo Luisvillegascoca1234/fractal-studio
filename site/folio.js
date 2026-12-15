@@ -122,7 +122,7 @@ function renderFilters(savedCategories) {
     name: categoryName(work),
   }))];
   for (const { id, name } of entries) {
-    if (known.has(id)) continue;
+    if (id === "social" || known.has(id)) continue;
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.category = id;
@@ -130,7 +130,7 @@ function renderFilters(savedCategories) {
     allButton.before(button);
     known.add(id);
   }
-  filters.toggleAttribute("data-dynamic", known.size > 5);
+  filters.toggleAttribute("data-dynamic", known.size > 4);
 }
 
 function renderPortfolio() {
