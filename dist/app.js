@@ -1,4 +1,8 @@
-const CONTACT_EMAIL = 'fractal@gmail.com';
+const CONTACT_EMAIL = 'fractalaudiovisualbo@gmail.com';
+const CONTACT_DETAILS = `${CONTACT_EMAIL}
+WhatsApp: +59175719805 (https://wa.me/59175719805)
+Facebook: https://www.facebook.com/profile.php?id=61577598024128
+TikTok: https://www.tiktok.com/@fractal.bo`;
 const projects = {
   zenith: { title: 'Zenith Motors', category: 'Identidad de marca · 2026', filter: 'brand', description: 'Una exploración de identidad para una marca automotriz que mira hacia adelante. Una tipografía contundente, un lenguaje visual sobrio y una dirección fotográfica que convierten la precisión mecánica en emoción. La propuesta une carácter, velocidad y claridad en cada aplicación.', deliverables: ['Estrategia de marca', 'Identidad visual', 'Dirección de arte', 'Guía de marca'] },
   growth: { title: 'Growth Analytics', category: 'Diseño de producto · 2026', filter: 'digital', description: 'Un concepto de plataforma de analítica diseñado para reducir el ruido. El dashboard concentra la información esencial, ordena la jerarquía de los datos y utiliza un único acento para señalar lo que importa. Un sistema de componentes consistente conecta la visión general con cada detalle.', deliverables: ['UX / UI', 'Dashboard', 'Design system', 'Prototipo interactivo'] },
@@ -93,7 +97,7 @@ const downloadButton = document.createElement('button'); downloadButton.type = '
 contactForm.append(downloadButton);
 function briefText() {
   const data = new FormData(contactForm);
-  return `FRACTALX — NUEVO PROYECTO\n\nNombre: ${data.get('name')}\nCorreo: ${data.get('email')}\nServicio: ${data.get('service') || 'Por definir'}\n\nLa idea:\n${data.get('message')}\n\nContacto del estudio: ${CONTACT_EMAIL}\n`;
+  return `FRACTALX — NUEVO PROYECTO\n\nNombre: ${data.get('name')}\nCorreo: ${data.get('email')}\nServicio: ${data.get('service') || 'Por definir'}\n\nLa idea:\n${data.get('message')}\n\nContacto del estudio: ${CONTACT_DETAILS}\n`;
 }
 function downloadText(text, filename) {
   const blob = new Blob(['\ufeff', text], { type: 'text/plain;charset=utf-8' });
@@ -113,7 +117,7 @@ contactForm.addEventListener('submit', event => {
 downloadButton.addEventListener('click', () => { if (!contactForm.reportValidity()) return; downloadText(briefText(), 'mi-proyecto-fractalx.txt'); toast('Tu consulta está lista para compartir con FractalX.'); });
 $('#newsletter-form').addEventListener('submit', event => {
   event.preventDefault(); const email = $('#newsletter-email').value;
-  const guide = `FRACTALX — EL PRIMER PASO\nGuía para un buen brief creativo\n\nPreparado para: ${email}\n\n01 — TU MARCA\n¿Cómo se llama tu marca? ¿Qué hace y qué la hace diferente?\n\n02 — TU AUDIENCIA\n¿Para quién diseñas? ¿Qué necesita esa persona?\n\n03 — EL OBJETIVO\n¿Qué quieres lograr con este proyecto? Define un resultado concreto.\n\n04 — EL ALCANCE\n¿Qué necesitas: identidad, web, producto digital o una campaña?\n\n05 — LA DIRECCIÓN\nComparte tres referencias. ¿Qué te gusta de cada una?\n\n06 — EL CONTEXTO\n¿Cuál es tu presupuesto aproximado y cuándo necesitas lanzar?\n\n¿Listo para empezar?\nEscríbenos a ${CONTACT_EMAIL}\n\nIdeas sin límites. Diseño con impacto.\n`;
+  const guide = `FRACTALX — EL PRIMER PASO\nGuía para un buen brief creativo\n\nPreparado para: ${email}\n\n01 — TU MARCA\n¿Cómo se llama tu marca? ¿Qué hace y qué la hace diferente?\n\n02 — TU AUDIENCIA\n¿Para quién diseñas? ¿Qué necesita esa persona?\n\n03 — EL OBJETIVO\n¿Qué quieres lograr con este proyecto? Define un resultado concreto.\n\n04 — EL ALCANCE\n¿Qué necesitas: identidad, web, producto digital o una campaña?\n\n05 — LA DIRECCIÓN\nComparte tres referencias. ¿Qué te gusta de cada una?\n\n06 — EL CONTEXTO\n¿Cuál es tu presupuesto aproximado y cuándo necesitas lanzar?\n\n¿Listo para empezar?\nEscríbenos a ${CONTACT_DETAILS}\n\nIdeas sin límites. Diseño con impacto.\n`;
   downloadText(guide, 'guia-de-brief-fractalx.txt'); toast('Tu guía se ha descargado. ¡Démosle forma a esa idea!');
 });
 const legal = {
