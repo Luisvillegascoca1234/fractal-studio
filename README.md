@@ -52,9 +52,17 @@ Para probar ambos roles en la misma computadora, deja el administrador en una ve
 - Ninguna web puede impedir completamente guardar una imagen visible o hacer una captura de pantalla. La protección reduce el valor de esas copias y reserva las descargas de alta resolución para la entrega final.
 - Contraseñas derivadas con scrypt y sal aleatoria. Sesiones revocables en SQLite, cookies HttpOnly/SameSite, protección CSRF/origen, límites de intentos y cabeceras de seguridad. La cookie se configura Secure si se usa un origen HTTPS.
 - Solo JPG/JPEG: se verifica tanto el tipo de archivo como su decodificación, con límites de tamaño y píxeles. Los nombres físicos son aleatorios y no dependen del archivo subido.
-- No hay pagos, envío de correos, registro público, cuentas de prueba predeterminadas ni integraciones externas. Los accesos se comparten manualmente.
+- No hay pagos, envío de correos, registro público, cuentas de prueba predeterminadas. Los accesos se comparten manualmente.
 
-Esta versión es para pruebas locales. Todavía no se ha desplegado en internet. Para una publicación futura hará falta un servidor Node con disco persistente y HTTPS, además de configurar copias de seguridad y revisar almacenamiento. El alojamiento estático anterior de Sites no ejecuta este backend Node/SQLite.
+## Despliegue en Railway
+
+Usa el Dockerfile de la rama `railway`, una sola réplica y un volumen persistente en `/data` para SQLite. Genera un dominio del servicio dirigido al puerto 8080 y define `PORT=8080`. La aplicación usa el dominio HTTPS y la ruta de montaje que proporciona Railway.
+
+Conecta un bucket privado llamado `fotos` mediante referencias de variables. Asigna `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID` y `S3_SECRET_ACCESS_KEY` a sus respectivas variables del bucket, por ejemplo `S3_BUCKET=${{fotos.BUCKET}}`. El servicio comprueba el acceso al arrancar. Las fotos, las vistas previas y los trabajos del portafolio se almacenan en el bucket. Los archivos temporales de cada carga se procesan en el contenedor.
+
+Para el alta inicial, configura `ADMIN_SETUP_HASH` con el SHA-256 hexadecimal de un código aleatorio privado de al menos 24 bytes codificado en base64url. Introduce el código original en `/clientes/` al crear el administrador. El registro se cierra en cuanto se crea la cuenta. Retira la variable tras el alta. El acceso local sigue usando su propia base de datos.
+
+Respalda el volumen y el bucket por separado. Revisa los límites de uso y la transición del periodo de prueba al plan Free en el panel de Railway.
 
 ## Archivos y respaldo
 

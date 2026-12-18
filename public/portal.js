@@ -951,6 +951,12 @@ async function start() {
     const status = await api("/status");
     if (status.setupRequired) {
       renderAuth(true);
+      if (status.setupCodeRequired) {
+        $("#auth-form").insertAdjacentHTML(
+          "afterbegin",
+          '<label class="field">Código de activación<input name="setupCode" type="password" autocomplete="off" required maxlength="128"></label>',
+        );
+      }
       return;
     }
     try {
