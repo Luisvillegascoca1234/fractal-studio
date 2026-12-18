@@ -1,5 +1,5 @@
 /* Translucent glass capsule with a light-catching rim. */
-.nav-pill {
+:is(.nav-pill, .glass-surface) {
   position: relative;
   isolation: isolate;
   background: linear-gradient(115deg, rgba(255,255,255,.09), rgba(255,255,255,.025) 42%, rgba(255,255,255,.055));
@@ -8,25 +8,26 @@
   -webkit-backdrop-filter: blur(28px) saturate(155%) brightness(1.12);
   box-shadow: 0 12px 40px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(255,255,255,.06);
 }
-.nav-pill::before,
-.nav-pill::after {
+:is(.nav-pill, .glass-surface)::before,
+:is(.nav-pill, .glass-surface)::after {
   content: '';
   position: absolute;
   pointer-events: none;
   border-radius: inherit;
 }
-.nav-pill::before {
+:is(.nav-pill, .glass-surface)::before {
   inset: 0;
   z-index: 0;
   background: linear-gradient(115deg, rgba(255,255,255,.13), transparent 25%, transparent 68%, rgba(255,255,255,.045));
 }
-.nav-pill::after {
+:is(.nav-pill, .glass-surface)::after {
   inset: 1px;
   z-index: 1;
   box-shadow: inset 1px 0 1px rgba(255,255,255,.11), inset -1px 0 1px rgba(255,255,255,.05);
 }
-.nav-pill > * { position: relative; z-index: 2; }
-.nav-links { gap: 10px; color: rgba(245,245,240,.8); }
+:is(.nav-pill, .glass-surface) > * { position: relative; z-index: 2; }
+.nav-disclosure > summary { display: none; }
+.nav-links { display: flex; gap: 10px; color: rgba(245,245,240,.8); }
 .nav-links a {
   padding: 10px 12px;
   border-radius: 100px;
@@ -40,14 +41,83 @@
   box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
 }
 .nav-cta { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 10px rgba(0,0,0,.12); }
-.brand-logo { --brand-width: 164px; display: flex; align-items: center; width: var(--brand-width); isolation: auto; background: transparent; }
-.footer-logo { --brand-width: 179px; }
-.brand-logo img { position: static; width: 100%; max-width: 100%; height: 100%; object-fit: contain; mix-blend-mode: normal; }
+.brand-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 72px;
+}
+.brand-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.footer-logo { width: 132px; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav-pill { background-color: rgba(28,28,28,.94); }
+  :is(.nav-pill, .glass-surface) { background-color: rgba(28,28,28,.94); }
+}
+@media (max-width: 1023px) {
+  .nav-pill > .nav-disclosure { position: static; }
+  .nav-disclosure > summary {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding-inline: .75rem;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 100px;
+    background: rgb(255 255 255 / 5%);
+    color: var(--off);
+    font-size: .75rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+  .nav-disclosure > summary::-webkit-details-marker { display: none; }
+  .nav-disclosure > summary::after {
+    content: '';
+    width: .4rem;
+    height: .4rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  .nav-disclosure[open] > summary::after {
+    transform: translateY(1px) rotate(225deg);
+  }
+  .nav-links {
+    position: absolute;
+    inset: calc(100% + .5rem) 0 auto;
+    z-index: 3;
+    flex-direction: column;
+    gap: .25rem;
+    max-height: calc(100vh - 6.5rem);
+    max-height: calc(100svh - 6.5rem);
+    overflow-y: auto;
+    padding: .5rem;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 1.25rem;
+    background: #1c1c1c;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 36%);
+  }
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: .75rem;
+  }
 }
 @media (max-width: 767px) {
-  .brand-logo { --brand-width: 132px; }
-  .footer-logo { --brand-width: 170px; }
-  .nav-pill { backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%); }
+  .brand-logo { width: 56px; }
+  .footer-logo { width: 108px; }
+}
+@media (max-width: 370px) {
+  .nav-cta iconify-icon { display: none; }
+}
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  /* Avoid sampling the layers behind the glass while scrolling. */
+  :is(.nav-pill, .glass-surface) {
+    background-color: #191919;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
