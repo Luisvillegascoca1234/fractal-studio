@@ -6,7 +6,11 @@ function redirectLegacyPortfolioLink() {
 redirectLegacyPortfolioLink();
 window.addEventListener("hashchange", redirectLegacyPortfolioLink);
 
-const CONTACT_EMAIL = "fractal@gmail.com";
+const CONTACT_EMAIL = "fractalaudiovisualbo@gmail.com";
+const CONTACT_DETAILS = `${CONTACT_EMAIL}
+WhatsApp: +59175719805 (https://wa.me/59175719805)
+Facebook: https://www.facebook.com/profile.php?id=61577598024128
+TikTok: https://www.tiktok.com/@fractal.bo`;
 let returnFocus;
 const marquee = $(".marquee"),
   groups = $$(".marquee-group", marquee),
@@ -91,7 +95,7 @@ document.addEventListener("click", (event) => {
 const form = $("#contact-form");
 function inquiry() {
   const d = new FormData(form);
-  return `FRACTAL — NUEVO PROYECTO\n\nNombre: ${d.get("name")}\nCorreo: ${d.get("email")}\nServicio: ${d.get("service") || "Por definir"}\n\nLa idea:\n${d.get("message")}\n\nContacto: ${CONTACT_EMAIL}\n`;
+  return `FRACTAL — NUEVO PROYECTO\n\nNombre: ${d.get("name")}\nCorreo: ${d.get("email")}\nServicio: ${d.get("service") || "Por definir"}\n\nLa idea:\n${d.get("message")}\n\nContacto: ${CONTACT_DETAILS}\n`;
 }
 function downloadText(content, name) {
   const url = URL.createObjectURL(
@@ -129,7 +133,7 @@ $("#newsletter-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const email = $("#newsletter-email").value;
   downloadText(
-    `FRACTAL — EL PRIMER ENFOQUE\n\nGuía para ${email}\n\n01 — TU HISTORIA\n¿Qué quieres mostrar o contar?\n\n02 — EL FORMATO\n¿Fotografía, contenido para redes, video o drones?\n\n03 — EL LUGAR Y LA FECHA\n¿Dónde y cuándo imaginas la producción?\n\n04 — TU AUDIENCIA\n¿Quién verá las imágenes y dónde las publicarás?\n\n05 — REFERENCIAS\nComparte tres referencias visuales y qué te gusta de ellas.\n\n06 — EL ALCANCE\n¿Cuántas piezas necesitas y cuál es tu presupuesto?\n\nHablemos: ${CONTACT_EMAIL}\n`,
+    `FRACTAL — EL PRIMER ENFOQUE\n\nGuía para ${email}\n\n01 — TU HISTORIA\n¿Qué quieres mostrar o contar?\n\n02 — EL FORMATO\n¿Fotografía, contenido para redes, video o drones?\n\n03 — EL LUGAR Y LA FECHA\n¿Dónde y cuándo imaginas la producción?\n\n04 — TU AUDIENCIA\n¿Quién verá las imágenes y dónde las publicarás?\n\n05 — REFERENCIAS\nComparte tres referencias visuales y qué te gusta de ellas.\n\n06 — EL ALCANCE\n¿Cuántas piezas necesitas y cuál es tu presupuesto?\n\nHablemos: ${CONTACT_DETAILS}\n`,
     "guia-proyecto-fractal.txt",
   );
   toast("Tu guía está lista. Démosle forma a esa idea.");
